@@ -16,6 +16,13 @@
         "command": "bash tools/uv.sh run --no-sync gen-openapi",
         "cwd": "{workspaceRoot}"
       }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "bash tools/uv.sh run --all-packages python -m pytest apps/api/tests -q --ignore=apps/api/tests/test_metrics.py && bash tools/uv.sh run --all-packages python -m pytest apps/api/tests/test_metrics.py -q -k 'not outbound' && bash tools/uv.sh run --all-packages python -m pytest apps/api/tests/test_metrics.py -q -k outbound",
+        "cwd": "{workspaceRoot}"
+      }
     }
   }
 }
