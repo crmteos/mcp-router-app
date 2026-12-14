@@ -57,7 +57,10 @@ def do_run_migrations(connection: Connection) -> None:
         include_object=include_object,
     )
     with context.begin_transaction():
-        connection.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": MIGRATION_LOCK_KEY})
+        # The advisory lock takes turns only on Postgres; other dialects (such as SQLite for
+        # standalone runs) rely on single-process starts.
+        if connection.dialect.name == "postgresql":
+            connection.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": MIGRATION_LOCK_KEY})
         context.run_migrations()
 
 

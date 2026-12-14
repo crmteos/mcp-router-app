@@ -63,7 +63,30 @@ bash tools/uv.sh run --all-packages uvicorn api.main:app --port 3000
 
 Тести: `bash tools/uv.sh run --all-packages python -m pytest apps/api/tests -q`.
 
-## Деплой
+## Безкоштовно без Mistral Apps (SQLite, один контейнер)
+
+Застосунок працює і без керованого Postgres: змінна `DATABASE_URL` має найвищий
+пріоритет, тож достатньо вказати SQLite. Готовий Docker-таргет —
+`api-standalone` у `deploy/docker/Dockerfile.api` (міграції виконуються при старті):
+
+```bash
+docker build -f deploy/docker/Dockerfile.api --target api-standalone -t mcp-router .
+docker run -d --name mcp-router -p 8000:8000 -v mcp-router-data:/data mcp-router
+```
+
+Ендпоінти standalone-режиму (без Mistral-шлюзу):
+
+- MCP-шлюз: `http://<host>:8000/mcp/` — конфіг агентів:
+  `{ "mcpServers": { "mcp-router": { "type": "http", "url": "http://<host>:8000/mcp/" } } }`
+- OpenAI-сумісний REST: `http://<host>:8000/api/v1` (`/providers`, `/models`, `/models/completions`)
+- Health: `http://<host>:8000/api/health`
+
+Той самий образ працює на будь-якому безкоштовному Docker-хостингу (Koyeb, Render,
+Hugging Face Spaces з `app_port: 8000` тощо); том `/data` зберігає реєстр провайдерів.
+Ключі провайдерів задаються змінними середовища (наприклад `OPENROUTER_API_KEY`) —
+у БД зберігається лише ім'я змінної.
+
+## Деплой (Mistral Apps)
 
 ```bash
 mistral login
@@ -71,4 +94,5 @@ mistral deploy --organization <org> [--workspace <ws>]
 ```
 
 Деплой будує запушений коміт з `origin`; перший деплой створює керовану
-базу Postgres і віддає її connection settings модулю `api`.
+базу Postgres і віддає її connection settings модулю `api`. Потрібен план,
+що включає Mistral Apps.

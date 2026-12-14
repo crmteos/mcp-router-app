@@ -52,6 +52,17 @@ HEALTHCHECK --interval=10s --timeout=5s --retries=5 --start-period=120s \
     CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:${PORT:-3000}/api/health/live', timeout=5).status==200 else 1)"
 CMD ["sh", "-c", "exec uv run --frozen --no-dev --no-sync --directory apps/api uvicorn api.main:app --host \"$HOST\" --port \"$PORT\" --proxy-headers --timeout-graceful-shutdown 20"]
 
+FROM runtime AS api-standalone
+# Self-contained single-container runtime: SQLite at /data instead of a managed Postgres.
+ENV HOST=0.0.0.0 \
+    PORT=8000 \
+    DATABASE_URL=sqlite+aiosqlite:////data/mcp-router.db
+EXPOSE 8000
+VOLUME /data
+HEALTHCHECK --interval=10s --timeout=5s --retries=5 --start-period=120s \
+    CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:${PORT:-8000}/api/health/live', timeout=5).status==200 else 1)"
+CMD ["sh", "-c", "uv run --frozen --no-dev --no-sync --directory apps/api python -m cli pre-start && exec uv run --frozen --no-dev --no-sync --directory apps/api uvicorn api.main:app --host \"$HOST\" --port \"$PORT\" --proxy-headers --timeout-graceful-shutdown 20"]
+
 FROM build AS development
 RUN --mount=type=secret,id=registry_token \
     --mount=type=secret,id=REGISTRY_TOKEN,env=REGISTRY_TOKEN \
