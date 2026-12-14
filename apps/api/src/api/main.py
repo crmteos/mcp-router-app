@@ -19,6 +19,7 @@ from utils.logging import configure_logging
 from utils.mistral import mistral_app_token, mistral_credential_configured
 from utils.telemetry import configure_telemetry, shutdown_telemetry
 
+from api.llm_router import get_gateway
 from api.routers.api.internal.health import PROBE_PATHS
 
 SEMCONV_OPT_IN = "OTEL_SEMCONV_STABILITY_OPT_IN"
@@ -74,12 +75,18 @@ def create_app(*, hooks: FastAPIHooks | None = None) -> FastAPI:
             instrumentor.instrument()
 
     manager = hooks if hooks is not None else FastAPIHooks.discover()
+    gateway = get_gateway()
+    gateway_app = gateway.streamable_http_app(
+        stateless_http=True, json_response=True, streamable_http_path="/"
+    )
+    gateway_session_manager = gateway.session_manager
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
         try:
-            await manager.startup(app)
-            yield
+            async with gateway_session_manager.run():
+                await manager.startup(app)
+                yield
         finally:
             # Hooks first, so their shutdown logs still export; telemetry last, even if one raises.
             try:
@@ -105,6 +112,7 @@ def create_app(*, hooks: FastAPIHooks | None = None) -> FastAPI:
     app.state.fastapi_hooks = manager
     manager.configure(app)
     app.include_router(create_api_router("api.routers"))
+    app.mount("/mcp", gateway_app)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[http_env.cors_origin],
