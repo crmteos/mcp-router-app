@@ -43,3 +43,7 @@ env = { workspace = true }
 [tool.uv.build-backend]
 # The distribution is `api-app`, so the default module path would be `src/api_app`.
 module-name = "api"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

@@ -124,6 +124,7 @@ dependencies = [
     { name = "mistralai-capabilities-backend-fastapi" },
     { name = "mistralai-capabilities-base-core" },
     { name = "mistralai-capabilities-deployment-apps" },
+    { name = "mistralai-capabilities-feature-observability" },
 ]
 
 [package.metadata]
@@ -131,6 +132,7 @@ requires-dist = [
     { name = "mistralai-capabilities-backend-fastapi", specifier = "==0.1.88" },
     { name = "mistralai-capabilities-base-core", specifier = "==0.1.88" },
     { name = "mistralai-capabilities-deployment-apps", specifier = "==0.1.88" },
+    { name = "mistralai-capabilities-feature-observability", specifier = "==0.1.88" },
 ]
 
 [[package]]
@@ -1018,6 +1020,12 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/61/54/c6561a47ea082ac3b43f14bed3da94c56760a02e974388fb3bc2b4d59ea4/mistralai-3.11.0-py3-none-any.whl", hash = "sha256:979d7136fb78fcfd63d30468af7af373bb9c6902ec6dd5e1ff069168a2de32c1", size = 1954923, upload-time = "2026-12-01T21:52:11.314Z" },
 ]
 
+[package.optional-dependencies]
+telemetry = [
+    { name = "opentelemetry-exporter-otlp-proto-http" },
+    { name = "opentelemetry-sdk" },
+]
+
 [[package]]
 name = "mistralai-capabilities-backend-fastapi"
 version = "0.1.88"
@@ -1054,6 +1062,18 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/18/34/a6be1c83d7ba11c0f21b8f2671fc8590d86225e519e0ebc9a23b8b7cc9bf/mistralai_capabilities_deployment_apps-0.1.88.tar.gz", hash = "sha256:02036fb10255a93b7faec858e30f9e2771cfd61f6ddabca9988710c13b29a487", size = 7478, upload-time = "2026-12-01T18:11:31.324Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/eb/fb/00d90ff369718955b0b5ad5029ab844081c476617be2d31382f5697ccd66/mistralai_capabilities_deployment_apps-0.1.88-py3-none-any.whl", hash = "sha256:618d2b7439a01c166196c7d76bb91317eb5d4116d718562a03470ec9de51a47b", size = 10504, upload-time = "2026-12-01T18:11:26.418Z" },
+]
+
+[[package]]
+name = "mistralai-capabilities-feature-observability"
+version = "0.1.88"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "mistralai", extra = ["telemetry"] },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/7e/3b/d32a48f95eaeb74c8f20b3c70faef28e27e884319c28c1ba711a4b8f03e3/mistralai_capabilities_feature_observability-0.1.88.tar.gz", hash = "sha256:e72da2010ae28b83632b351e37f2ab6e973b8e4ac80d9bcb6d94a0c8e25fc2a5", size = 4942, upload-time = "2026-12-01T18:11:31.95Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f7/b9/ec54bf650eb804719bf15be94a6a2a681c78982b6e51f57252fb5992e2d6/mistralai_capabilities_feature_observability-0.1.88-py3-none-any.whl", hash = "sha256:8d19440fba6b7d743fe47a3b6bceaee0ac6201689697013e408406f75c6ba771", size = 6559, upload-time = "2026-12-01T18:11:27.283Z" },
 ]
 
 [[package]]

@@ -52,6 +52,7 @@
     "@mistralai-capabilities/database-postgres": "0.1.88",
     "@mistralai-capabilities/deployment-apps": "0.1.88",
     "@mistralai-capabilities/deployment-apps-fastapi": "0.1.88",
-    "@mistralai-capabilities/feature-fastapi-postgres": "0.1.88"
+    "@mistralai-capabilities/feature-fastapi-postgres": "0.1.88",
+    "@mistralai-capabilities/feature-observability": "0.1.88"
   }
 }

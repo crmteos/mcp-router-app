@@ -3,7 +3,8 @@
   "requested": [
     "mistralai-capabilities/backend/fastapi",
     "mistralai-capabilities/database/postgres",
-    "mistralai-capabilities/deployment/apps"
+    "mistralai-capabilities/deployment/apps",
+    "mistralai-capabilities/feature/observability"
   ],
   "installed": [
     {
@@ -28,6 +29,10 @@
     },
     {
       "capability": "mistralai-capabilities/feature/fastapi-postgres",
+      "version": "0.1.88"
+    },
+    {
+      "capability": "mistralai-capabilities/feature/observability",
       "version": "0.1.88"
     }
   ]

@@ -6,6 +6,7 @@ dependencies = [
     "mistralai-capabilities-backend-fastapi==0.1.88",
     "mistralai-capabilities-base-core==0.1.88",
     "mistralai-capabilities-deployment-apps==0.1.88",
+    "mistralai-capabilities-feature-observability==0.1.88",
 ]
 
 [tool.uv]

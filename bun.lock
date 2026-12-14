@@ -11,6 +11,7 @@
         "@mistralai-capabilities/deployment-apps": "0.1.88",
         "@mistralai-capabilities/deployment-apps-fastapi": "0.1.88",
         "@mistralai-capabilities/feature-fastapi-postgres": "0.1.88",
+        "@mistralai-capabilities/feature-observability": "0.1.88",
       },
       "devDependencies": {
         "@types/bun": "catalog:",
@@ -65,6 +66,8 @@
     "@mistralai-capabilities/deployment-apps-fastapi": ["@mistralai-capabilities/deployment-apps-fastapi@0.1.88", "", {}, "sha512-cHKsfw31ezOyFGwCe+VaKPfIoCqYipa7m/0IKu6W4ugwTJrHNPcCxm3A0Vptw9IqNCaXaa0Jk+26OrCfzZi2SQ=="],
 
     "@mistralai-capabilities/feature-fastapi-postgres": ["@mistralai-capabilities/feature-fastapi-postgres@0.1.88", "", {}, "sha512-Lb5McNnpC6YtWg+Gzuh/DrrR/2YefCIKJ06aWxmRvLRhSwCcHTx+lUbKUiug9Hz3ujY6B9yNepe/3ab+RLZxcg=="],
+
+    "@mistralai-capabilities/feature-observability": ["@mistralai-capabilities/feature-observability@0.1.88", "", {}, "sha512-N4ZXDF9rlkATsu6LhbodCSs9IRUjKOKrAa2yE7Wo1u0Q6/wgCdxYVGMPxJBdbTREQiEr3DzgZ+BqfVsVcXsrtQ=="],
 
     "@napi-rs/wasm-runtime": ["@napi-rs/wasm-runtime@0.2.4", "", { "dependencies": { "@emnapi/core": "^1.1.0", "@emnapi/runtime": "^1.1.0", "@tybys/wasm-util": "^0.9.0" } }, "sha512-9zESzOO5aDByvhIAsOy9TbpZ0Ur2AJbUI7UT73kcUTS2mxAMHOBaa1st/jAymNoCtvrit99kkzT1FZuXVcgfIQ=="],
 
