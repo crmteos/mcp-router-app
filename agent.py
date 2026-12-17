@@ -238,11 +238,19 @@ class AgentHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/health":
             return self._send(200, {"status": "ok"})
+        if self.path == "/a2a/health":
+            return self._send(200, {"status": "ok", "protocol": "A2A JSON-RPC"})
+        if self.path == "/":
+            return self._send(200, {"service": CONFIG["name"], "status": "ok",
+                "a2a_endpoint": "http://127.0.0.1:4020/a2a",
+                "agent_card": "http://127.0.0.1:4020/.well-known/agent-card.json",
+                "note": "Use through LiteLLM Agents or an A2A client; this endpoint is not a chat UI."})
         if self.path in {"/.well-known/agent-card.json", "/.well-known/agent.json"}:
             return self._send(200, {"protocolVersion": "1.0", "name": CONFIG["name"],
                 "description": "GitOps-focused LiteLLM routing coding agent with bounded repository tools and isolated RSI experiments.",
-                "url": "http://litellm-routing-coder:4020/a2a", "version": "1.0.0",
+                "url": "http://mcp-router-app-litellm-routing-coder-1:4020/a2a", "version": "1.0.0",
                 "capabilities": {"streaming": False}, "defaultInputModes": ["text"],
+                "supportedInterfaces": [{"url": "http://mcp-router-app-litellm-routing-coder-1:4020/a2a", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"}],
                 "defaultOutputModes": ["text"], "skills": [
                     {"id": "repository-coding", "name": "Repository coding and tests", "tags": ["coding", "gitops", "tests"]},
                     {"id": "litellm-routing", "name": "LiteLLM model routing", "tags": ["litellm", "routing", "fallbacks"]},
@@ -250,7 +258,7 @@ class AgentHandler(BaseHTTPRequestHandler):
         return self._send(404, {"error": "not_found"})
 
     def do_POST(self):
-        if self.path not in {"/a2a", "/a2a/message/send", "/"}:
+        if self.path not in {"/a2a", "/a2a/message/send"}:
             return self._send(404, {"error": "not_found"})
         try:
             length = min(int(self.headers.get("Content-Length", "0")), 32768)
