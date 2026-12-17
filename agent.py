@@ -9,6 +9,8 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from openai_bridge import OpenAICompatMixin
+
 ROOT = Path(__file__).resolve().parent
 CONFIG = json.loads((ROOT / "agent_config.json").read_text(encoding="utf-8"))
 WORKSPACE = Path(os.environ.get("CODER_WORKSPACE", str(ROOT))).resolve()
@@ -223,7 +225,7 @@ def run_prompt(prompt):
     return complete([{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": prompt}])
 
 
-class AgentHandler(BaseHTTPRequestHandler):
+class AgentHandler(OpenAICompatMixin, BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         print("routing-coder:", fmt % args, flush=True)
 
@@ -236,6 +238,8 @@ class AgentHandler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if self.path == "/v1/models":
+            return OpenAICompatMixin.do_GET(self)
         if self.path == "/health":
             return self._send(200, {"status": "ok"})
         if self.path == "/a2a/health":
@@ -258,6 +262,8 @@ class AgentHandler(BaseHTTPRequestHandler):
         return self._send(404, {"error": "not_found"})
 
     def do_POST(self):
+        if self.path == "/v1/chat/completions":
+            return OpenAICompatMixin.do_POST(self)
         if self.path not in {"/a2a", "/a2a/message/send"}:
             return self._send(404, {"error": "not_found"})
         try:
@@ -284,7 +290,11 @@ def main():
     if os.environ.get("AGENT_MODE", "server") == "server":
         host = os.environ.get("AGENT_HOST", "0.0.0.0")
         port = int(os.environ.get("AGENT_PORT", "4020"))
-        ThreadingHTTPServer((host, port), AgentHandler).serve_forever()
+        server = ThreadingHTTPServer((host, port), AgentHandler)
+        server.chat_responder = lambda prompt: run_prompt(
+            "Handle this task against the isolated repository. Use tools, make bounded changes, run tests, and report only verified outcomes.\n\nUser request:\n" + prompt
+        )
+        server.serve_forever()
         return
     prompt = " ".join(sys.argv[1:]).strip() or input("Task: ").strip()
     print(run_prompt(prompt))
