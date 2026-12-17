@@ -23,6 +23,7 @@ services:
       AGENT_MODE: server
       LITELLM_BASE_URL: ${LITELLM_BASE_URL:-http://litellm:4000}
       LITELLM_MODEL_KEY: ${LITELLM_MODEL_KEY:?Set a model key restricted to auto-smart}
+      CODER_CHAT_KEY: ${CODER_CHAT_KEY:?Set a distinct private key for the LiteLLM chat model adapter}
       CODER_WORKSPACE: /workspace
       CODER_SOURCE: /repo
     ports:
