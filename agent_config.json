@@ -1,0 +1,43 @@
+{
+  "agent_id": "litellm-routing-coder",
+  "name": "LiteLLM Routing Coder",
+  "model": "auto-smart",
+  "max_tool_rounds": 8,
+  "max_tool_calls_per_round": 4,
+  "workspace": "./workspace",
+  "allow_writes": true,
+  "allow_git_branch": true,
+  "allow_git_commit": false,
+  "allow_git_push": false,
+  "allow_pull_request": false,
+  "admin_api_read_only": "host-side-only-via-admin_read.py",
+  "tools": [
+    "repo_list_files",
+    "repo_read_file",
+    "repo_search",
+    "repo_write_file",
+    "repo_apply_patch",
+    "repo_run_tests",
+    "git_status",
+    "git_diff",
+    "git_create_branch"
+  ],
+  "selection_matrix": [
+    "cost_and_budget",
+    "latency_and_throughput",
+    "coding_or_task_quality",
+    "context_window",
+    "prompt_cache",
+    "tool_and_modality_support"
+  ],
+  "rsi": {
+    "enabled": true,
+    "sandbox_profile": "isolated-no-network",
+    "feedback_loop": ["observe", "hypothesize", "experiment", "independently_verify", "record_verified_lesson"],
+    "max_rounds": 3,
+    "max_wall_seconds": 180,
+    "max_output_bytes": 65536,
+    "memory_policy": "append-only-verified-lessons",
+    "unverified_results_are_reusable": false
+  }
+}
